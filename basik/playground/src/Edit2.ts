@@ -50,6 +50,14 @@ class Edit2 extends Edit {
 		}
 	}
 
+	loadDemo(url: string) {
+		loadScript("./editor/js/demo.js", () => {
+			url;
+		}, () => {
+			//warning
+		});
+	}
+
 	init(): void {
 		console.groupCollapsed("init");
 

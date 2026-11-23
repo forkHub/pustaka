@@ -69,6 +69,9 @@ namespace Basik {
 		}
 
 		static tabrakan(gbr1: GbrObj, x1: number, y1: number, gbr2: GbrObj, x2: number, y2: number): boolean {
+			if (!gbr1.dimuat) return false;
+			if (!gbr2.dimuat) return false;
+
 			Ip.resetRect(gbr1);
 			Ip.rectToImageTf(gbr1, x1, y1);
 
