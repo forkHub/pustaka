@@ -1,4 +1,3 @@
-accorn js log dibuat collapsed
 
 demo dibuat model pData:
 	- nodejs packager

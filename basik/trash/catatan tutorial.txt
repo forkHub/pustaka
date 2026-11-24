@@ -12,4 +12,3 @@ canvas ukuran dan auto resize
 polar position
 collision
 menggambar bentuk
-warna
