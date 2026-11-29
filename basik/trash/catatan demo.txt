@@ -1,9 +1,7 @@
 dasar:
 ======
-demo pakai perintah baru, geser, putar
-drag gambar besar
 drag masjid 360
-image collide point		
+image collide point
 
 intermediate:
 =============
@@ -25,6 +23,10 @@ paralax
 shump
 	drag auto shoot
 	rotate follow mouse
+	
+game astronot di drag mouse ambil bintang
+game astronot di drag mouse ambil bintang, locked x, lindungi dari asteroid
+game astronot ikut mouse ambil bintang, locked x, lindungi dari asteroid
 
 project:
 ========

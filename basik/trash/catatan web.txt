@@ -1,6 +1,11 @@
+fokus ke komunikasi;
+
 web bisa di download
-	pg url dijadikan absolute
+	hapus bagian download, demo,
 
 warna spesifik yang lebih fokus (27, 64, 125, gradient)
+
 api dibuat terpisah agar lebih mudah dibaca, dibuat satu persatu dulu
+
+cara buka demo manual di folder contoh
 

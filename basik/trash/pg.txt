@@ -1,24 +1,17 @@
+jshint dan accorn di minify
+basik.js di load di pg biar di cache, random id dibuat statik
 
-demo dibuat model pData:
-	- nodejs packager
-	- load demo on demand
-	- demo menu
+bisa terima drag-drop file
+
+buka demo dengan fitur buka file
 	
-
 static analysis:
-	tidak panggil mulai()
+	tidak panggil mulai();
 	parameter salah?
 	
 js dipanggil defer: jshint, accorn
 	- perbaiki method load js, prevent double script tag pakai id, ubah flow loading
 	
-ada demo menu:
-	- tombol demo
-	- load demo file defer
-	- dialog demo
-
-dokumentasi api local:
-	- dibuat double
 	
 next:
 muat dari local storage, check apakah ada file yang masih aktif belum disimpan
@@ -27,3 +20,16 @@ next2:
 update code mirror
 update jshint
 
+trash:
+[x] ada demo menu:
+	- tombol demo
+	- load demo file defer
+	- dialog demo
+
+dokumentasi api local:
+	- dibuat double
+
+[x] demo dibuat model pData:
+	- nodejs packager
+	- load demo on demand
+	- demo menu

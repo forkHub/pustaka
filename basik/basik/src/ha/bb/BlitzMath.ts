@@ -62,3 +62,11 @@ function acak(a: number = 0, b: number = 100): number {
 	// Menghasilkan angka acak dari min sampai max (inklusif)
 	return Math.floor(Math.random() * (max - min + 1)) + min;
 }
+
+function batasi(n = 0, min = 0, max = 100): number {
+	if (n < min)
+		return min;
+	if (n > max)
+		return max;
+	return n;
+}

@@ -53,6 +53,7 @@ Tutorial cara pemakaian basik membuat aplikasi sederhana:
 - [Memuat Gambar](/pelajaran/muat_gambar/)
 - [Interaksi](/pelajaran/interaksi/)
 - [Fungsi Update](/pelajaran/update/)
+- [Game Astro](/pelajaran/game_astro)
 
 ---
 
@@ -69,27 +70,27 @@ Dokumentasi teknis tentang basik.
 
 ## Demo
 
-- **[memuat image](./pg/basik.html?online=true&url=./contoh/dasar_muat_image.js)**  
-  Dasar memuat image dan menempelkan ke layar.
-- **[drag](./pg/basik.html?online=true&url=./contoh/dasar_drag.js)**  
-  Menggeser gambar dengan mouse
-- **[drag remote](./pg/basik.html?online=true&url=./contoh/dasar_drag_remote.js)**  
-  Menggeser gambar dengan menggeser di mana saja
-- **[memutar gambar](./pg/basik.html?online=true&url=./contoh/dasar_drag_rotasi.js)**  
-  Memutar gambar
-- **[memutar secara remote](./pg/basik.html?online=true&url=./contoh/dasar_rotate_remote.js)**  
-  Memutar image dengan menggeser di mana saja
-- **[dasar animasi](./pg/basik.html?online=true&url=./contoh/dasar_animasi.js)**  
-  Animasi dengan menggunakan spritesheet
-- **[doodle](./pg/basik.html?online=true&url=./contoh/m_doodle.js)**  
-  Applikasi doodle sederhana
-- **[bola memantul](./pg/basik.html?online=true&url=./contoh/bola_01.js)** - **[tutorial](/demo/bola_memantul)**  
-  Animasi bola memantul
-- **[gravitasi](./pg/basik.html?online=true&url=./contoh/bola_02.js)**  
-  Animasi bola memantul
-- **[platformer](./pg/basik.html?online=true&url=./contoh/m_platformer.js)**  
-  Aplikasi game platformer
-
+- Dasar memuat image dan menempelkan ke layar.  
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_muat_image.js)**  
+- Menggeser gambar dengan mouse  
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag.js)**  
+- Menggeser gambar dengan menggeser di mana saja    
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_remote.js)**  
+- Memutar gambar  
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_rotasi.js)**  
+- Memutar image dengan menggeser di mana saja  
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_rotate_remote.js)**  
+- Animasi dengan menggunakan spritesheet  
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_animasi.js)**  
+- Applikasi doodle sederhana  
+  **[kode](./pg/basik.html?online=true&url=./contoh/m_doodle.js)**  
+- Animasi bola memantul  
+  **[kode](./pg/basik.html?online=true&url=./contoh/bola_01.js)** - **[tutorial](/demo/bola_memantul)**  
+- Animasi bola memantul  
+  **[kode](./pg/basik.html?online=true&url=./contoh/bola_02.js)**  
+- Aplikasi game platformer, petualangan astronot mengumpulkan bintang  
+  **[kode](./pg/basik.html?online=true&url=./contoh/m_platformer.js)** - **[tutorial](/demo/platformer)** 
+  
 ---
 
 ## 📗 Nara Hubung

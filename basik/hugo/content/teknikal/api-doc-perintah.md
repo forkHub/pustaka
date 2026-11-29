@@ -1,12 +1,12 @@
 [Beranda]({{< ref "/" >}})
 
-## 📝 Perintah Umum dan Gambar
+# 📝 Perintah Umum dan Gambar
 
-### `mulai(pjg: number = 800, lbr: number = 600, kanvas: HTMLCanvasElement = null, mode: number = 1):void`  
+**`mulai(pjg: number = 800, lbr: number = 600, kanvas: HTMLCanvasElement = null, mode: number = 1):void`**  
 
 Memulai aplikasi. Ini adalah perintah awal untuk memulai applikasi dengan BASIK.
 
-**Parameters**
+Parameters:
 
 *	`pjg`: `number`, default 800  
 	panjang kanvas
@@ -18,13 +18,15 @@ Memulai aplikasi. Ini adalah perintah awal untuk memulai applikasi dengan BASIK.
 *	`mode`: `number`, default 1  
 	Mode yang dipakai: 1 bila ingin full-screen atau 0 bila ingin kanvas apa adanya. Gunakan 0 bila ingin mendapatkan kontrol penuh terhadap kanvas yang ingin dipakai.  
 
-**Returns:** `void`
+Returns: `void`
 
-### `bersihkanLayar(x: number = 0, y: number = 0, pjg: number = 800, lbr: number = 600):void`
+---
 
-Membersihkan layar
+**`bersihkanLayar(x: number = 0, y: number = 0, pjg: number = 800, lbr: number = 600):void`**
 
-**Parameters**
+Membersihkan layar, perintah ini juga bisa disingkat dengan `bl()`;
+
+Parameters:
 
 *	`x`: `number`, default 0
 	posisi x dari posisi awal membersihkan layar
@@ -35,12 +37,15 @@ Membersihkan layar
 *	`lbr`: `number`, default 600
 	lebar area untuk dibersihkan
 
-**Returns:** `void`
+Returns: `void`
 
-### `stempel(url = "roket", x?, y?):void`
+---
+
+**`stempel(url = "roket", x?, y?):void`**
+
 Menstempel gambar ke layar pada posisi tertentu  
 
-**Parameters**
+Parameters:
 
 *   `url`: `string` default "roket", atau object `Gambar` 
 	`url` bisa diisi dengan alamat/url gambar yang akan di stempel atau object `Gambar` yang akan di stempel ke layar.  
@@ -54,41 +59,47 @@ Menstempel gambar ke layar pada posisi tertentu
     Menentukan posisi y.  
     Parameter ini berifat opsional. Bila kosong dan url mereferensi pada object gambar, maka akan menggunkaan property y dari gambar    
 
-**Returns:** `void`
+Returns: `void`
 
-### `muatGambar(url):Gambar`
+---
+
+**`muatGambar(url):Gambar`**  
 
 Memuat gambar. Hasil dari perintah ini bisa digunakan dengan perintah `stempel()`, atau perintah lainnya.  
 Dengan memuat gambar terlebih dahulu, kita akan punya lebih banyak fitur seperti mengatur panjang/lebar, rotasi, dsb. 
 
-**Parameters**
+Parameters:
 
 *   `url`: `string` default "roket"  
     Alamat Gambar yang akan di dimuat.  
 	Alamat  bisa berupa nama file tanpa ekstensi ("kotak"), dengan ekstensi ("kotak.png"), alamat relatif ("./assets/kotak.png"), atau alamat absolut ("http://www.alamat.com/kotak.png").
 	Bila alamat hanya menggunakan nama ("kotak" atau "kotak.png") maka BASIK akan otomatis mencari di folder asset.
 
-**Returns:** `Gambar`  
+Returns: `Gambar`  
 
-### `gambarTabrakan(img1: Gambar, img2: Gambar): boolean`  
+---
+
+**`gambarTabrakan(img1: Gambar, img2: Gambar): boolean`**  
 
 Mengecek apakah dua gambar bertabrakan. Pengecekan dilakukan dengan mengecek bounding box dari kedua objek `Gambar`.
 Pengecekan mensupport gambar yang di rotasi.
 
-**Parameters**
+Parameters:
 
 *   `img1`: `Gambar`   
 	objek gambar pertama yang akan di check
 *   `img2`: `Gambar`   
 	objek gambar kedua yang akan di check
 
-**Returns:** `boolean`. bernilai true bila terjadi tabrakan, atau false bila tidak terjadi tabrakan
+Returns: `boolean`. bernilai true bila terjadi tabrakan, atau false bila tidak terjadi tabrakan
 
-### `poinDidalamGambar(img: Gambar, x: number, y: number): boolean`  
+---
+
+**`poinDidalamGambar(img: Gambar, x: number, y: number): boolean`**  
 
 Mengecek apakah sebuah poin pada lokasi tertentu ada di dalam gambar
 
-**Parameters**
+Parameters:
 
 *	`img`: `Gambar`  
 	Gambar yang akan di check
@@ -97,21 +108,25 @@ Mengecek apakah sebuah poin pada lokasi tertentu ada di dalam gambar
 *	`y`: `number`  
 	Poisi y point
 
-**Returns:** `boolean`. Bernilai `true` bila point berada di dalam gambar
+Returns: `boolean`. Bernilai `true` bila point berada di dalam gambar
 
-### `semuaGambarSelesaiDimuat(): boolean`  
+---
+
+**`semuaGambarSelesaiDimuat(): boolean`**  
 
 Mengecek apakah semua gambar sudah selesai dimuat. Gambar yang belum di muat masih bisa menerima perintah dan event.
 Bila kita men-`stempel` gambar yang belum dimuat, maka gambarnya akan terlihat setelah gambar selesai di muat.
 Perintah ini diperlukan kalau kita benar-benar ingin menunggu semua gambar selesai di muat sebelum melakukan sesuatu.
 
-**Returns:** `boolean`. Bernilai `true` bila semua gambar selesai dimuat.
+Returns: `boolean`. Bernilai `true` bila semua gambar selesai dimuat.
 
-### `posisiGambar(gbr: Gambar, x:number = 0, y:number = 0): void`  
+---
+
+**`posisiGambar(gbr: Gambar, x:number = 0, y:number = 0): void`**  
 
 Mengubah posisi gambar. Kita juga bisa mengubah posisi gambar secara parsial dengan mengubah property `x` atau `y` secara langsung.
 
-**Parameters**
+Parameters:
 
 *	`gbr`: `Gambar`  
 	Gambar yang akan di pindah
@@ -120,11 +135,13 @@ Mengubah posisi gambar. Kita juga bisa mengubah posisi gambar secara parsial den
 *	`y`: `number`, default 0  
 	Posisi y  
 
-### `ukuranGambar(gbr: Gambar, pjg:number = 32, lbr:number = 32): void`  
+---
+
+**`ukuranGambar(gbr: Gambar, pjg:number = 32, lbr:number = 32): void`**  
 
 Mengubah ukuran gambar. Kita juga bisa mengubah ukuran gambar melalui property `panjang` dan `lebar`.
 
-**Parameters**
+Parameters:
 
 *	`gbr`: `Gambar`  
 	Gambar yang akan di ubah ukurannya
@@ -133,11 +150,13 @@ Mengubah ukuran gambar. Kita juga bisa mengubah ukuran gambar melalui property `
 *	`lbr`: `number`, default 32
 	Lebar gambar
 
-### `geserGambar(gbr: Gambar, x:number = 0, y:number = 0): void`  
+---
+
+**`geserGambar(gbr: Gambar, x:number = 0, y:number = 0): void`**  
 
 Menggeser gambar dengan mengubah property x dan y.
 
-**Parameters**
+Parameters:
 
 *	`gbr`: `Gambar`  
 	Gambar yang akan digeser
@@ -146,105 +165,125 @@ Menggeser gambar dengan mengubah property x dan y.
 *	`y`: `number`, default 0
 	pergeseran vertikal
 
-### `putarGambar(gbr: Gambar, n:number = 0): void`  
+---
+
+**`putarGambar(gbr: Gambar, n:number = 0): void`**  
 
 Memutar gambar.
 
-**Parameters**
+Parameters:
 
 *	`gbr`: `Gambar`  
 	Gambar yang akan diputar
 *	`n`: `number`, default 0  
 	besar putaran
+---
+---
 
-## 📝 Input
+# 📝 Input  
+
 Perintah-perintah yang berhubungan dengan input seperti mouse, touch, dan keyboard.
 
-### `mouseDitekan(): boolean`
+**`mouseDitekan(): boolean`**
 
 Mengecek apakah mouse sedang di tekan  
 
-**Returns:** `boolean`. Bernilai true bila mouse sedang ditekan
+Returns: `boolean`. Bernilai true bila mouse sedang ditekan
 
-### `mouseDidrag(): boolean`  
+---
+**`mouseDidrag(): boolean`**  
 
 Mengecek apakah mouse sedang di drag
 
-**Returns:** `boolean`. Bernilai true bila mouse sedang di drag
+Returns: `boolean`. Bernilai true bila mouse sedang di drag
 
-### `mouseDragX(): number`  
-
-Mengembalikan jarak vertikal mouse saat di drag, dihitung dari posisi awal saat drag dimulai
-
-**Returns:** `number`. besaran drag horizontal
-
-### `mouseDragY(): number`  
+---
+**`mouseDragX(): number`**  
 
 Mengembalikan jarak vertikal mouse saat di drag, dihitung dari posisi awal saat drag dimulai
 
-**Returns:** `number`. besaran drag vertikal
+Returns: `number`. besaran drag horizontal
 
-### `mouseX(): number`  
+---
+**`mouseDragY(): number`**  
+
+Mengembalikan jarak vertikal mouse saat di drag, dihitung dari posisi awal saat drag dimulai
+
+Returns: `number`. besaran drag vertikal
+
+---
+**`mouseX(): number`**  
 
 Mengembalikan posisi X dari mouse
 
-**Returns:** `number`. posisi x dari mouse
+Returns: `number`. posisi x dari mouse
 
-### `mouseY(): number`  
+---
+**`mouseY(): number`**  
 
 Mengembalikan posisi Y dari mouse
 
-**Returns:** `number`. posisi y dari mouse
+Returns: `number`. posisi y dari mouse
 
-### `mouseDragAwalX(): number`  
-
-Mengembalikan Posisi awal mouse saat mulai di drag
-
-**Returns:** `number`. posisi x saat mulai di drag
-
-### `mouseDragAwalY(): number`  
+---
+**`mouseDragAwalX(): number`**  
 
 Mengembalikan Posisi awal mouse saat mulai di drag
 
-**Returns:** `number`. posisi y saat mulai di drag
+Returns: `number`. posisi x saat mulai di drag
 
-### `mouseGerakX(): number`  
+---
+**`mouseDragAwalY(): number`**  
+
+Mengembalikan Posisi awal mouse saat mulai di drag
+
+Returns: `number`. posisi y saat mulai di drag
+
+---
+**`mouseGerakX(): number`**  
 
 Mengembalikan besar pergerakan horizontal saat mouse bergerak
 
-**Returns:** `number`. besar pergerakan horizontal saat mouse digerakkan
+Returns: `number`. besar pergerakan horizontal saat mouse digerakkan
 
-### `mouseGerakY(): number`
+---
+**`mouseGerakY(): number`**
 
 Mengembalikan besar pergerakan vertikal saat mouse bergerak
 
-**Returns:** `number`. besar pergerakan vertikal saat mouse digerakkan
+Returns: `number`. besar pergerakan vertikal saat mouse digerakkan
 
-### `tombolDitahan(key: string = '')`
+---
+**`tombolDitahan(key: string = '')`**
 
 mengecek apakah sebuah tombol keybord sedang ditahan
 
-**Parameters**
+Parameters:
 
 *	`key`: `string`
 	tombol yang sedang ditekan
 
-### `tombolEvent():string `
+---
+**`tombolEvent():string`**  
 
 Mengembalikan informasi tombol terakhir yang terlibat saat ada event keyboard
 
-**Returns:** `string`. tombol yang sedang ditekan
+Returns: `string`. tombol yang sedang ditekan
+
+---
+
+---
 
 
-## 📝 Perintah Teks
+# 📝 Perintah Teks
 
 Perintah-perintah yang berhubungan dengan teks.
 
-### `tulis(teks: string = "", x:number, y:number):void`
+**`tulis(teks: string = "", x:number, y:number):void`**  
 
 Menulis sesuatu di layar
 
-**Parameters**
+Parameters:
 
 *	`teks`: `string`, default ""
 	teks yang ingin di tulis
@@ -253,83 +292,86 @@ Menulis sesuatu di layar
 *	`y`: `number`, optional
 	posisi y dari tulisan, bila tidak disediakan maka posisinya adalah di bawah teks sebelumnya
 
-### `ukuranTeks(n:number = 12):void`
+---
+**`ukuranTeks(n:number = 12):void`**
 
 Mengeset ukuran teks
 
-**Parameters**
+Parameters:
 
 *	`n`: `number`, default 12
 	ukuran teks
-
-### `perataanTeks(n:number = 1):void`
+---
+**`perataanTeks(n:number = 1):void`**
 
 Mengatur perataan teks
 
-**Parameters**
+Parameters:
 
 *	`n`: `number`, default 1
 	perataan: 1: kiri, 2: tengah, 3: kanan
+---
+---
 
-
-## 📝 menggambar bentuk dasar
+# 📝 menggambar bentuk dasar
 Berisi kumpulan perintah untuk menggambar dengan bangun geometri
 
-### `warna(idx: number = 0, trans = 100)`
+---
+**`warna(idx: number = 0, trans = 100)`**
 
 Mengeset warna isi dari bangun yang digambar
 
-**Parameters**
+Parameters:
 *	`idx`: `number`, default 0
 	nomor dari warna yang dipilih
 *	`trans`: `number`, default 100
 	transparansi (0 - 100)
+---
+**`warnaGaris(idx: number, trans = 100)`**
 
-### `warnaGaris(idx: number, trans = 100)`
+Mengeset warna garis. Perintah ini akan berpengaruh pada perintah teks atau gambar bentuk yang dibuat setelahnya.
 
-Mengeset warna garis
-
-**Parameters**
+Parameters:
 *	`idx`: `number`, default 0
 	nomor dari warna yang dipilih
 *	`trans`: `number`, default 100
 	transparansi (0 - 100)
+---
+**`tebalGaris(n: number = 1)`**
 
-### `tebalGaris(n: number = 1)`
+Mengatur ketebalan garis. Perintah ini akan berpengaruh pada perintah teks atau gambar bentuk yang dibuat setelahnya.
 
-Mengatur ketbalan garis
-
-**Parameters**
+Parameters:
 *	`n`: `number`, default 1
 	tebal garis
-
-### `bukaPath(x: number = 0, y: number = 0): void`  
+---
+**`bukaPath(x: number = 0, y: number = 0): void`**  
 
 Perintah ini berfungsi untuk memulai menggambar bentuk yang kompleks.   
 Perintah ini bisa di ikuti dengan perintah lain, yaitu: `garisKe()`, `kurvaKe()` dan `lingkaranKe()`.  
 Setelah selesai membuat bangun, bisa di akhiri dengan perintah `tutupPath()`  
 
-**Parameters**
+Parameters:
 *	`x`: `number`  
 	Posisi X mulai menggambar.
 *	`y`: `number`, default 32  
 	Posisi Y mulai menggambar.
-
-### `garisKe(x: number, y: number): void`  
+---
+**`garisKe(x: number, y: number): void`**  
 
 Membuat garis ke posisi tertentu dari posisi terakhir.
 
-**Parameters**
+Parameters:
 *	`x`: `number`  
 	Posisi x ujung garis
 *	`y`: `number`, default 32  
 	Posisi y ujung garis
-
-### `kurvaKe(cx: number, cy: number, x: number, y: number): void`  
+---
+**`kurvaKe(cx: number, cy: number, x: number, y: number): void`**  
 
 Membuat kurva yang berakhir ke posisi x dan y, dengan kontrol point ditentukan oleh cx dan cy
 
-**Parameters**
+Parameters:
 *	`cx`: `number`  
 	posisi x kontrol point
 *	`cy`: `number`  
@@ -338,12 +380,12 @@ Membuat kurva yang berakhir ke posisi x dan y, dengan kontrol point ditentukan o
 	posisi x ujung kurva
 *	`y`: `number`  
 	posisi y ujung kurva
-
-### `lingkaranKe(tx: number, ty: number, sudut: number, searahJarumJam = false)`  
+---
+**`lingkaranKe(tx: number, ty: number, sudut: number, searahJarumJam = false)`**  
 
 Membuat lingkaran dari posisi terakhir sebesar sudut tertentu
 
-**Parameters**
+Parameters:
 *	`tx`: `number`  
 	posisi x dari tengah lingkaran
 *	`ty`: `number`  
@@ -353,15 +395,19 @@ Membuat lingkaran dari posisi terakhir sebesar sudut tertentu
 *	`searahJarumJam`: `boolean`  
 	apakah lingkaran digambar searah jarum jam
 
-### `tutupPath()`  
+---
+
+**`tutupPath()`**  
 
 Menutup Path. Perintah ini harus dipanggil untuk mengakhiri perintah dari `bukaPath()`.
 
-### `elip(x: number = 0, y: number = 0, radiusX: number = 0, radiusY: number = 0, awal: number = 0, akhir: number = 360, searahJarumJam:boolean = false): void`  
+---
+
+**`elip(x: number = 0, y: number = 0, radiusX: number = 0, radiusY: number = 0, awal: number = 0, akhir: number = 360, searahJarumJam:boolean = false): void`**  
 
 Menggambar elip atau lingkaran
 
-**Parameters**
+Parameters:
 *	`x`: `number`, default 0
 	posisi x dari tengah lingkaran
 *	`y`: `number`, default 0
@@ -376,10 +422,10 @@ Menggambar elip atau lingkaran
 	sudut akhir elip
 *	`searahJarumJam`: `boolean`, default false  
 	apakah elips searah jarum jam
+---
+**`kotak(x: number = 10, y: number = 10, pjg: number = 100, lbr: number = 100)`**  
 
-### `kotak(x: number = 10, y: number = 10, pjg: number = 100, lbr: number = 100)`  
-
-**Parameters**
+Parameters:
 *	`x`: `number`, default 10  
 	posisi x dari awal kotak
 *	`y`: `number`, default 10  
@@ -388,12 +434,12 @@ Menggambar elip atau lingkaran
 	panjang kotak
 *	`lbr`: `number`, default 100  
 	lebar kotak
-
-### `garis(x: number = 100, y: number = 100, x2: number = 500, y2: number = 500): void`  
+---
+**`garis(x: number = 100, y: number = 100, x2: number = 500, y2: number = 500): void`**  
 
 Membuat garis.
 
-**Parameters**
+Parameters:
 *	`x`: `number`, defalt 100  
 	Posisi x awal garis
 *	`y`: `number`, default 100  
@@ -402,45 +448,54 @@ Membuat garis.
 	Posisi x akhir garis
 *	`y2`: `number`, default 500  
 	Posisi y akhir garis
+---
+---
 
-## 📝 Perintah Matematika
-perintah umum matematika.
+# 📝 Perintah Matematika  
 
-### `akar(n = 4): number`  
+Perintah umum matematika.
+
+**`akar(n = 4): number`**  
 
 Mencari akar dari bilangan
 
-**Parameters**
+Parameters:
 
 *	`n`: `number`, default 4
 	bilangan yang ingin dicari akarnya
 
-**Returns:** `number`. 
+Returns: `number`. 
 
-### `pi(): number`
+---
+
+**`pi(): number`**
 
 Mengembalikan nilai dari Pi, (3.14 ...)
 
-**Returns:** `number`. 
+Returns: `number`. 
 
-### `jarak(x: number = 0, y: number = 0): number`
+---
+
+**`jarak(x: number = 0, y: number = 0): number`**
 
 Menghitung jarak dari titik (0, 0) ke suatu titik tertentu 
 
-**Parameters**
+Parameters:
 
 *	`x`: `number`, default 0  
 	posisi titik x
 *	`y`: `number`, default 0  
 	posisi titik x
 
-**Returns:** `number`. 
+Returns: `number`. 
 
-### `jarakSudut(sudut1: number = 0, sudut2: number, min: boolean = true)`
+---
+
+**`jarakSudut(sudut1: number = 0, sudut2: number, min: boolean = true)`**
 
 menghitung jarak antar dua sudut
 
-**Parameters**
+Parameters:
 
 *	`sudut1`: `number`, default 0
 	sudut pertama
@@ -449,75 +504,86 @@ menghitung jarak antar dua sudut
 *	`min`: `boolean`, default true
 	apakah mencari jarak terdekat, atau jarak terjauh dari dua sudut
 
-**Returns:** `number`. 
+Returns: `number`. 
 
-### `sudut(x: number, y: number)`
+---
+
+**`sudut(x: number, y: number)`**
 
 Menghitung sudut dari posisi x dan y terhadap posisi 0, 0
 
-**Parameters**
+Parameters:
 
 *	`x`: `number`
 	posisi x 
 *	`y`: `number`
 	posisi xy 
 
-**Returns:** `number`. 
+Returns: `number`. 
 
-### `polarX(panjang = 100, sudut = 0)`
+---
+
+**`polarX(panjang = 100, sudut = 0)`**
 
 Posisi X dari koordinat polar.
 
-**Parameters**
+Parameters:
 
 *	`panjang`: `number`, default 100
 	panjang radius
 *	`sudut`: `number`, default 0
 	sudut
 
-**Returns:** `number`. 
+Returns: `number`. 
 
-### `polarY(panjang = 100, sudut = 0)`
+---
+
+**`polarY(panjang = 100, sudut = 0)`**
 
 Posisi Y dari koordinat polar
 
-**Parameters**
+Parameters:
 
 *	`panjang`: `number`, default 100
 	panjang radius
 *	`sudut`: `number`, default 0
 	sudut
 
+Returns: `number`. 
 
-**Returns:** `number`. 
+---
 
-### `abs(n: number): number`
+**`abs(n: number): number`**
 
 Menghasilkan nilai absolute dari suatu bilangan
 
-**Parameters**
+Parameters:
 
 *	`n`: `number`, default 0
 	bilangan yang ingin dicari nilai absolutenya
 
-**Returns:** `number`. 
+Returns: `number`. 
 
-### `normalisasiSudut(sdt: number = 0): number`
+---
+
+**`normalisasiSudut(sdt: number = 0): number`**
 
 Menghasilkan sudut yang nilainya antara 0 - 360, dari sebuah sudut
 
-**Parameters**
+Parameters:
 
 *	`sdt`: `number`, default 0
 	sudut yang ingin dicari nilai normalnya
 
-**Returns:** `number`. 
+Returns: `number`. 
 
-### `pembulatan(n: number, b: number = 1, type: number = 0): number`
+---
+
+**`pembulatan(n: number, b: number = 1, type: number = 0): number`**
 
 Membulatkan bilangan 
 
-**Parameters**
+Parameters:
 
 *	`n`: `number  
 	nilai yang ingin dibulatkan
@@ -526,8 +592,9 @@ Membulatkan bilangan
 *	`type`: `number`, default 0  
 	type pembulatan: 0: terdekat, 1: pembulatan ke atas, 2: pembulatan ke bawah
 
+---
 
-### `acak(a: number = 0, b: number = 100): number `
+**`acak(a: number = 0, b: number = 100): number `**  
 
 Membuat angka acak
 
@@ -538,4 +605,24 @@ Membuat angka acak
 *	`b`: `number`, default 100  
 	nilai maksimum
 
-**Returns:** `number`.
+Returns: `number`.
+
+---
+
+**batasi(n: number = 0, min: number = 0, max:number = 100): number**
+
+Membatasi sebuah nilai angka agar tetap berada dalam rentang minimum dan maksimum yang ditentukan (clamp).
+
+**Parameter**
+
+ * `n` : `number`, default = 0
+    Nilai angka yang akan dibatasi.
+ * `min` : `number`, default = 0
+   Batas nilai minimum.
+ * `max` : `number`, default = 100
+   Batas nilai maksimum.
+
+ Returns: number  
+ Nilai yang sudah dibatasi di antara `min` dan `max`.
+ 
+ 

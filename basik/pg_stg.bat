@@ -1,6 +1,10 @@
 @echo off
 echo off
 
+echo minify
+echo ======
+call min.bat || goto error
+
 echo.
 echo update pg
 echo ==============
@@ -8,17 +12,11 @@ pushd contoh || goto error
 call node packager.js || goto error
 popd
 copy assets\*.* playground\web\asset || goto error
-copy build\*.* playground\web\editor\lib || goto error
 xcopy contoh\packager\*.* playground\web\demoData /s /i /y || goto error
+xcopy contoh\*.* playground\web\contoh /i /y || goto error
 del playground\web\demoData\packager.js || goto error
 
 echo.
-
-echo minify
-echo ======
-cd basik
-call min.bat || goto error
-cd ..
 
 echo =================================
 echo update library 

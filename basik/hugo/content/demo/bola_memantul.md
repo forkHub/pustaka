@@ -1,3 +1,5 @@
+[Beranda]({{< ref "/" >}})
+
 # 🏀 Tutorial BASIK: Membuat Animasi Bola Memantul (*Bouncing Ball*)
 
 Pada tutorial ini, kita akan belajar cara membuat animasi pergerakan bola yang dapat memantul secara otomatis ketika menabrak batas dinding kanvas. Proyek ini merupakan fondasi penting sebelum membuat gim interaktif yang lebih kompleks seperti *Pong*, *Breakout*, atau *Pinball*.
