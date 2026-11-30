@@ -24,6 +24,7 @@ BASIK adalah sebuah platform pembelajaran koding dengan pendekatan interaktif da
 - Contoh yang variatif 🎨
 - Dapat digunakan secara luring/daring 🌐
 - Jalan di mobile ataupun desktop 📱
+- AI friendly
 
 ---
 
@@ -70,6 +71,8 @@ Dokumentasi teknis tentang basik.
 
 ## Demo
 
+Demo ini bisa dibuka secara manual di dalam folder contoh bila memakai BASIK dalam mode luring.
+
 - Dasar memuat image dan menempelkan ke layar.  
   **[kode](./pg/basik.html?online=true&url=./contoh/dasar_muat_image.js)**  
 - Menggeser gambar dengan mouse  
@@ -83,10 +86,10 @@ Dokumentasi teknis tentang basik.
 - Animasi dengan menggunakan spritesheet  
   **[kode](./pg/basik.html?online=true&url=./contoh/dasar_animasi.js)**  
 - Applikasi doodle sederhana  
-  **[kode](./pg/basik.html?online=true&url=./contoh/m_doodle.js)**  
+  **[kode](./pg/basik.html?online=true&url=./contoh/m_doodle.js)** - **[tutorial](/demo/doodle)** 
 - Animasi bola memantul  
   **[kode](./pg/basik.html?online=true&url=./contoh/bola_01.js)** - **[tutorial](/demo/bola_memantul)**  
-- Animasi bola memantul  
+- Animasi bola memantul dengan gravitasi 
   **[kode](./pg/basik.html?online=true&url=./contoh/bola_02.js)**  
 - Aplikasi game platformer, petualangan astronot mengumpulkan bintang  
   **[kode](./pg/basik.html?online=true&url=./contoh/m_platformer.js)** - **[tutorial](/demo/platformer)** 
