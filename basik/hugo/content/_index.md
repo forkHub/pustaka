@@ -89,8 +89,8 @@ Demo ini bisa dibuka secara manual di dalam folder contoh bila memakai BASIK dal
   **[kode](./pg/basik.html?online=true&url=./contoh/m_doodle.js)** - **[tutorial](/demo/doodle)** 
 - Animasi bola memantul  
   **[kode](./pg/basik.html?online=true&url=./contoh/bola_01.js)** - **[tutorial](/demo/bola_memantul)**  
-- Animasi bola memantul dengan gravitasi 
-  **[kode](./pg/basik.html?online=true&url=./contoh/bola_02.js)**  
+- Animasi bola memantul dengan gravitasi  
+  **[kode](./pg/basik.html?online=true&url=./contoh/bola_02.js)** - **[tutorial](/demo/gravitasi)**
 - Aplikasi game platformer, petualangan astronot mengumpulkan bintang  
   **[kode](./pg/basik.html?online=true&url=./contoh/m_platformer.js)** - **[tutorial](/demo/platformer)** 
   

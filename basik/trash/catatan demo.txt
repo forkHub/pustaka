@@ -2,6 +2,7 @@ dasar:
 ======
 drag masjid 360
 image collide point
+stempel di layar menggambar bintang di posisi mouse dengan radius dan ukurn acak
 
 intermediate:
 =============
@@ -16,6 +17,8 @@ traktor interaktif
 tata surya bumi matahari
 tata surya bumi bulan
 tata surya penuh
+balapan
+
 
 demo ellipse path
 fx alpha
@@ -24,7 +27,6 @@ shump
 	drag auto shoot
 	rotate follow mouse
 	
-game astronot di drag mouse ambil bintang
 game astronot di drag mouse ambil bintang, locked x, lindungi dari asteroid
 game astronot ikut mouse ambil bintang, locked x, lindungi dari asteroid
 
