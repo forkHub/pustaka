@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Soal Pertambahan dengan Carry</title>
+  <style>
+    body {
+      font-family: monospace;
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .soal {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="soalContainer"></div>
+
+  <script>
+    // Ambil parameter dari URL
+    function getParam(name, defaultValue) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return parseInt(urlParams.get(name)) || defaultValue;
+    }
+
+    // Fungsi untuk menghasilkan bilangan acak dengan panjang tertentu
+    // Hindari angka 0 di depan
+    function generateNumber(length = 3) {
+      let num = "";
+      for (let i = 0; i < length; i++) {
+        if (i === 0) {
+          // digit pertama 1–9
+          num += Math.floor(Math.random() * 9) + 1;
+        } else {
+          // digit berikutnya 0–9
+          num += Math.floor(Math.random() * 10);
+        }
+      }
+      return num;
+    }
+
+    // Fungsi untuk membuat soal penjumlahan dengan n angka
+    function generateAdditionProblem(length = 3, count = 2) {
+      const numbers = [];
+      for (let i = 0; i < count; i++) {
+        numbers.push(generateNumber(length));
+      }
+      return numbers;
+    }
+
+    // Fungsi untuk membuat elemen soal
+    function createSoalElement(numbers) {
+      const div = document.createElement("div");
+      div.className = "soal";
+      div.innerHTML = `
+        ${numbers.join("<br>")}<br>
+        ------ +<br>
+        .......
+      `;
+      return div;
+    }
+
+    // Konfigurasi dari URL (default: 5 digit, 2 bilangan, 10 soal)
+    const digitLength = getParam("digit", 3);
+    const numberCount = getParam("count", 2);
+    const soalCount  = getParam("soal", 10);
+
+    const container = document.getElementById("soalContainer");
+    for (let i = 0; i < soalCount; i++) {
+      const numbers = generateAdditionProblem(digitLength, numberCount);
+      container.appendChild(createSoalElement(numbers));
+    }
+  </script>
+</body>
+</html>
