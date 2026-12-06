@@ -1,9 +1,3 @@
-Dari sisi **Admin**, hampir seluruh aktivitas pencatatan manual, rekapitulasi, dan koordinasi dapat diotomatisasi melalui **Sistem Informasi Manajemen (SIM) Tahfidz** berbasis web. Aplikasi ini akan menggantikan tumpukan buku catatan atau file Excel yang terpisah menjadi satu dasbor terpusat.
-
-Berikut adalah rincian modul dan fitur yang bisa dibuatkan ke dalam bentuk *web app* untuk mempermudah kerja admin:
-
----
-
 ### 1. Modul Administrasi Reguler (Operasional Harian & Bulanan)
 
 * **Dasbor Monitoring Real-Time:**
