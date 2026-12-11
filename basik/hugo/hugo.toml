@@ -3,3 +3,7 @@ locale = 'en-us'
 title = 'Basik'
 theme = 'basik'
 relativeURLs = true
+
+[markup.goldmark.renderer]
+unsafe = true
+

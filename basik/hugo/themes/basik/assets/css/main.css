@@ -2,20 +2,21 @@
 @import "components/footer.css";
 
 body {
-  color: #222;
-  font-family: sans-serif;
-  line-height: 1.5;
-  margin: auto;
-  max-width: 768px;
+	color: #222;
+	font-family: sans-serif;
+	line-height: 1.5;
+	margin: auto;
+	max-width: 768px;
 }
 
-body, code {
+body,
+code {
 	font-size: 16px;
 }
 
 a {
-  color: #00e;
-  text-decoration: none;
+	color: #00e;
+	text-decoration: none;
 }
 
 .container {
@@ -24,4 +25,10 @@ a {
 
 pre {
 	padding: 16px;
+	overflow-x: auto;
+}
+
+.code-cont {
+	overflow-x: auto;
+	background: #272822;
 }

@@ -25,6 +25,8 @@ Sebelum mengetik kode, mari kita gunakan pendekatan **Dekomposisi**—satu dari 
 
 Setiap gim membutuhkan "panggung" untuk tampil dan variabel untuk menyimpan keadaan (*state*) permainan.
 
+<div class='code-cont'>
+
 ```javascript
 mulai(320, 240);
 
@@ -33,6 +35,8 @@ let velX = 2;
 let diLantai = false;
 let accY = 0.1;
 ```
+
+</div>
 
 ### Penjelasan Kode:
 * **`mulai(320, 240);`**: Perintah awal dalam Basik untuk membuat kanvas permainan berukuran lebar 320 piksel dan tinggi 240 piksel. Angka `(0,0)` berada di pojok kiri-atas kanvas, sedangkan `(320, 240)` berada di pojok kanan-bawah.
@@ -78,7 +82,7 @@ Dalam framework Basik, fungsi `update()` adalah **jantung permainan** (*game loo
 
 ```javascript
 function update() {
-    // Seluruh logika gerakan, tabrakan, dan gambar dijalankan di dalam sini!
+    // Seluruh logika gerakan, tabrakan, dan gambar dijalankan di dalam sini! 
 }
 ```
 
@@ -106,7 +110,7 @@ if (velY > 0) {
         astro.y = 240 - 32;
     }
 
-    if (!diLantai && gambarTabrakan(astro, halangan)) {
+    if (!diLantai && gambarTabrakan(astro, halangan)) { 
         astro.y = halangan.y - 32;
         velY = 1;
         diLantai = true;
@@ -131,7 +135,7 @@ Selanjutnya, kita menambahkan kemampuan menggerakkan astronot ke kanan dan kiri 
 if (tombolDitahan("ArrowRight")) {
     astro.x += velX;
 
-    if (astro.x + 32 > 320) astro.x = 320 - 32;
+    if (astro.x + 32 > 320) astro.x = 320 - 32; 
 
     if (gambarTabrakan(astro, halangan)) {
         astro.x = halangan.x - 32;
@@ -170,7 +174,7 @@ if (tombolDitahan('ArrowUp')) {
     }
 }
 
-if (gambarTabrakan(astro, bintang)) {
+if (gambarTabrakan(astro, bintang)) { 
     bintang.x = acak(0, 300);
 }
 ```
@@ -188,7 +192,7 @@ Di bagian akhir fungsi `update()`, kita harus menampilkan posisi terbaru dari se
 ```javascript
 bl();
 stempel(astro);
-stempel(halangan);
+stempel(halangan); 
 stempel(bintang);
 ```
 
@@ -242,7 +246,7 @@ function update() {
         }
 
         // Landasan Atas Balok Halangan
-        if (!diLantai && gambarTabrakan(astro, halangan)) {
+        if (!diLantai && gambarTabrakan(astro, halangan)) { 
             astro.y = halangan.y - 32;
             velY = 1;
             diLantai = true;

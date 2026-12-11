@@ -84,7 +84,7 @@ Demo ini bisa dibuka secara manual di dalam folder contoh bila memakai BASIK dal
 - Memutar image dengan menggeser di mana saja  
   **[kode](./pg/basik.html?online=true&url=./contoh/dasar_rotate_remote.js)**  
 - Animasi dengan menggunakan spritesheet  
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_animasi.js)**  
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_animasi.js)** - **[tutorial](/demo/animasi)**   
 - Applikasi doodle sederhana  
   **[kode](./pg/basik.html?online=true&url=./contoh/m_doodle.js)** - **[tutorial](/demo/doodle)** 
 - Animasi bola memantul  
