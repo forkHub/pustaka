@@ -1,11 +1,12 @@
 [Beranda]({{< ref "/" >}})
 
-### **Tutorial Interaktif Basik: Membuat Simulasi Rotasi Roket**
+# Tutorial: Memutar Objek Roket Secara Interaktif dengan Basik
 
-#### **1. Gambaran Utama (Outcome & Quick Win)**
-Dalam tutorial ini, kita akan mempelajari cara membuat program interaktif menggunakan **framework Basik**. Program ini menampilkan gambar roket di tengah layar dan memungkinkan pengguna untuk **memutar posisi roket hanya dengan melakukan *drag* (menggeser kursor atau sentuhan) di area layar mana saja**.
+Tutorial ini membahas cara membuat aplikasi visual sederhana di mana sebuah objek gambar roket diposisikan di layar dan dapat diputar rotasinya hanya dengan melakukan aksi *drag* (menyeret kursor mouse atau sentuhan) di area kanvas mana saja.
 
-Berikut adalah kode program lengkap yang akan kita pelajari dan bedah bersama:
+---
+
+### 1. Kode Program Utuh
 
 ```javascript
 mulai();
@@ -17,94 +18,77 @@ pusatGambar(roket, 16, 16);
 function update() {
 	bl();
 	stempel(roket);
-	tulis("Drag dimana saja untuk memutar roket", 10, 20);
+	tulis("Drag dimana saja untuk memutar roket", 10, 20);  
 }
 ```
 
 ---
 
-#### **2. Konsep Dasar & Analogi Mental Model**
-Untuk memahami alur kerja kode di atas, bayangkan aplikasi Anda seperti sebuah **pertunjukan teater interaktif**:
-* **Kanvas Aplikasi (`mulai()`)**: Ini adalah panggung utama tempat seluruh objek visual ditampilkan.
-* **Aktor Utama (`let roket`)**: Gambar roket yang diimpor ke panggung dan diberi properti khusus (posisi, titik pusat, dan cara berinteraksi).
-* **Sutradara & Proyektor Layar (`function update()`)**: Fungsi otomatis yang terus berjalan untuk membersihkan papan lama (`bl()`) dan menempelkan kembali posisi aktor yang baru di setiap pembaruan tampilan.
+### 2. Bedah Kode Langkah demi Langkah
+
+#### Tahap 1: Inisialisasi Aplikasi dan Memuat Aset
+
+* **`mulai();`**
+  Perintah awal yang wajib dipanggil untuk memulai dan menginisialisasi aplikasi Basik. Secara otomatis, Basik akan menyiapkan area kanvas dengan ukuran default 800×600 piksel.
+
+* **`let roket = muatGambar("roket");`**
+  Fungsi `muatGambar("roket")` memuat berkas gambar roket dari folder aset dan mengembalikan sebuah objek berjenis `Gambar`. Variabel `roket` ini menampung seluruh informasi properti gambar seperti posisi koordinat, ukuran, nilai rotasi, dan status interaksinya.
 
 ---
 
-#### **3. Bedah Kode Langkah demi Langkah (Step-by-Step Breakdown)**
+#### Tahap 2: Pengaturan Sifat dan Poros Objek
 
-##### **Tahap 1: Inisialisasi & Memuat Gambar**
-1. **`mulai();`**
-   * **Fungsi:** Memulai dan menyiapkan aplikasi Basik. Perintah ini secara otomatis mencari atau membuat kanvas di dokumen HTML tempat grafik ditarik.
-   * **Alasan (*Why*):** Setiap aplikasi visual memerlukan eksekusi awal untuk menyiapkan lingkungan kerja sebelum objek visual ditambahkan.
+* **`roket.tipeDrag = 4;`**
+  Objek `Gambar` pada Basik memiliki properti `tipeDrag` yang mengatur bagaimana objek merespons interaksi seret (*drag*). 
+  * Nilai **`4`** mengaktifkan mode **rotasi tanpa sentuh** (*rotasi bebas tanpa harus menyentuh objek langsung*). 
+  * Pengguna tidak perlu menekan langsung di atas gambar roket; cukup menyeret kursor mouse di mana saja pada kanvas, dan sudut `rotasi` pada objek roket akan berputar secara otomatis mengikuti arah *drag*.
 
-2. **`let roket = muatGambar("roket");`**
-   * **Fungsi:** Memuat file gambar bernama `"roket"` dari folder *asset* dan menyimpannya ke dalam variabel objek `roket`.
-   * **Alasan (*Why*):** Memuat gambar sebagai objek memberikan akses ke berbagai properti manipulasi seperti koordinat posisi (`x`, `y`), titik pusat (`pusatX`, `pusatY`), rotasi, dan mode interaksi *drag*.
+* **`posisiGambar(roket, 320, 240);`**
+  Fungsi ini menentukan posisi awal objek `roket` di kanvas pada koordinat X = 320 dan Y = 240.
 
----
-
-##### **Tahap 2: Pengaturan Properti & Perilaku Objek**
-3. **`roket.tipeDrag = 4;`**
-   * **Fungsi:** Mengatur mode penggeseran (*drag*) objek `roket` ke tipe `4`.
-   * **Penjelasan Detail:** Pada Basik, properti `tipeDrag = 4` menentukan perilaku **"rotasi tanpa sentuh"**. Pengguna tidak perlu mengklik tepat di atas gambar roket; pengguna cukup melakukan *drag* di mana saja di area layar, dan roket akan berputar mengikuti arah penggeseran tersebut.
-
-4. **`posisiGambar(roket, 320, 240);`**
-   * **Fungsi:** Menempatkan posisi awal objek `roket` pada titik koordinat **X = 320** dan **Y = 240** piksel di kanvas.
-   * **Alasan (*Why*):** Mengatur koordinat awal memastikan objek muncul tepat di lokasi yang diinginkan (misalnya di tengah layar).
-
-5. **`pusatGambar(roket, 16, 16);`**
-   * **Fungsi:** Menentukan lokasi titik pusat (*pivot point*) dari gambar `roket` pada koordinat (16, 16) piksel dari objek gambar.
-   * **Penjelasan Detail:** Titik pusat berfungsi sebagai sumbu rotasi. Ketika roket diputar via interaksi *drag*, gambar akan berputar mengelilingi titik pusat (16, 16) tersebut.
+* **`pusatGambar(roket, 16, 16);`**
+  Perintah ini menentukan titik pusat (*pivot point* / titik tumpu rotasi) pada objek `roket` dengan mengatur koordinat lokal `pusatX` dan `pusatY`. Dengan menetapkan titik pusat pada posisi (16, 16)—misalnya titik tengah untuk gambar berukuran 32×32 piksel—roket akan berputar tepat di poros tengah gambarnya, bukan berputar mengelilingi sudut kiri atas gambar.
 
 ---
 
-##### **Tahap 3: Siklus Pembaruan Utama (*Update Loop*)**
-6. **`function update() { ... }`**
-   * **Fungsi:** Mendeklarasikan fungsi *event handler* otomatis yang dipanggil oleh Basik secara berulang setiap kali layar diperbarui.
-   * **Alasan (*Why*):** Aplikasi interaktif membutuhkan *looping* kontinu untuk terus memperbarui posisi atau sudut rotasi objek sesuai dengan input pengguna.
+#### Tahap 3: Loop Pembaruan Layar (`update`)
 
-7. **`bl();`**
-   * **Fungsi:** Singkatan dari `bersihkanLayar()`, yang menghapus seluruh tampilan kanvas.
-   * **Alasan (*Why*):** Tanpa menghapus layar sebelum menggambar *frame* baru, objek yang bergerak atau berputar akan meninggalkan jejak visual bertumpuk di layar.
+* **`function update() { ... }`**
+  Basik memiliki sistem pembaruan aplikasi otomatis. Fungsi `update()` yang Anda deklarasikan akan dipanggil oleh sistem Basik secara berulang pada setiap *frame* untuk memperbarui tampilan aplikasi.
 
-8. **`stempel(roket);`**
-   * **Fungsi:** Menggambar atau menempelkan objek `roket` ke atas kanvas berdasarkan posisi dan rotasinya saat ini.
-   * **Penjelasan Detail:** Karena dipanggil di dalam `update()`, setiap kali sudut rotasi roket berubah akibat gerakan drag, Basik akan menggambar ulang roket dengan posisi sudut rotasi terbaru.
+* **`bl();`**
+  Singkatan dari perintah **`bersihkanLayar()`**. Fungsi ini menghapus dan membersihkan seluruh isi kanvas pada setiap *frame* baru. Jika perintah ini tidak dipanggil, gambar roket dan teks dari *frame* sebelumnya akan tetap tertinggal dan menumpuk di layar.
 
-9. **`tulis("Drag dimana saja untuk memutar roket", 10, 20);`**
-   * **Fungsi:** Menampilkan pesan teks instruksi pada lokasi koordinat X = 10 dan Y = 20 piksel.
-   * **Alasan (*Why*):** Memberikan petunjuk antarmuka langsung agar pengguna tahu cara berinteraksi dengan aplikasi.
+* **`stempel(roket);`**
+  Perintah `stempel()` berfungsi menggambar objek ke kanvas. Dengan memasukkan objek `roket`, Basik akan merender gambar roket sesuai koordinat (X, Y) serta derajat `rotasi` terbaru yang sudah dihitung dari aksi *drag* pengguna.
+
+* **`tulis("Drag dimana saja untuk memutar roket", 10, 20);`**
+  Perintah `tulis()` menampilkan teks informasi di layar pada posisi koordinat X = 10 dan Y = 20.
 
 ---
 
-#### **4. Ringkasan Perintah & Properti Basik**
+### 3. Ringkasan Alur Kerja Interaksi
 
-Berikut rangkuman perintah yang digunakan dalam kode ini:
-
-| Perintah / Properti | Jenis | Deskripsi Singkat |
-| :--- | :--- | :--- |
-| **`mulai()`** | Perintah | Memulai aplikasi Basik dan inisialisasi kanvas. |
-| **`muatGambar(url)`** | Perintah | Memuat file gambar dari folder *asset* dan mengembalikan objek `Gambar`. |
-| **`roket.tipeDrag = 4`** | Properti Objek | Mengeset mode interaksi ke rotasi tanpa harus menyentuh objek langsung. |
-| **`posisiGambar(gbr, x, y)`** | Perintah | Mengatur posisi lokasi gambar pada koordinat `x` dan `y` di kanvas. |
-| **`pusatGambar(gbr, x, y)`** | Perintah | Mengatur titik pusat/pivot rotasi gambar pada posisi (x, y). |
-| **`function update()`** | *Event Handler* | Fungsi yang secara otomatis dipanggil berulang kali saat layar di-update. |
-| **`bl()`** | Perintah | Membersihkan seluruh area kanvas (`bersihkanLayar`). |
-| **`stempel(gbr)`** | Perintah | Menempelkan/menggambar objek gambar ke layar. |
-| **`tulis(teks, x, y)`** | Perintah | Menuliskan teks informasi ke kanvas pada posisi koordinat tertentu. |
+1. **Persiapan**: Aplikasi berjalan via `mulai()`, objek gambar dimuat, dan mode interaksi rotasi diaktifkan (`tipeDrag = 4`).
+2. **Pembaruan Berkelanjutan**: Pada setiap *frame* di fungsi `update()`:
+   - Layar dibersihkan terlebih dahulu dengan `bl()`.
+   - Ketika mouse atau jari diseret di mana saja pada kanvas, nilai sudut `rotasi` roket diperbarui oleh Basik.
+   - Gambar `roket` dirender ke layar sesuai posisi dan rotasinya.
+   - Petunjuk teks dicetak di bagian atas kanvas.
 
 ---
 
-#### **5. Tantangan Eksplorasi Mandiri (*Hands-On Challenge*)**
-Untuk memperdalam pemahaman logika program, cobalah beberapa variasi berikut:
-1. **Ubah Tipe Interaksi:** Ganti `roket.tipeDrag = 4;` menjadi `roket.tipeDrag = 1;` (mode geser/translate) atau `roket.tipeDrag = 2;` (rotasi dengan menyentuh objek langsung).
-2. **Geser Titik Pusat Rotasi:** Ubah `pusatGambar(roket, 16, 16)` menjadi `pusatGambar(roket, 0, 0)` dan perhatikan bagaimana perubahan titik pivot mengubah gaya putaran roket.
-3. **Tambahkan Interaksi Warna/Teks:** Coba tambahkan perintah perataan atau ukuran teks sebelum perintah `tulis()` dipanggil.
+### 4. Hasil yang Diharapkan
+
+Saat kode ini dijalankan:
+* Gambar roket akan muncul di tengah-kiri layar pada posisi (320, 240).
+* Teks petunjuk muncul di sudut kiri atas layar.
+* Setiap kali Anda menekan dan menggeser mouse/sentuhan di area kanvas mana pun, gambar roket akan berputar secara halus mengikuti gerakan seret Anda.
 
 ---
 
-#### **6. Kesimpulan & Langkah Selanjutnya**
-Melalui 9 baris kode di atas, Anda telah berhasil membangun aplikasi interaktif sederhana berbasis **pemrograman berbasis event (*event-driven programming*)** menggunakan Basik. 
+## 5. Penutup
 
-🚀 Jika Anda ingin mengembangkan simulasi ini menjadi gim utuh, kita bisa menambahkan kontrol keyboard agar roket meluncur ke depan sesuai arah rotasinya.
+Dengan kode dan langkah-langkah di atas, Kita telah mempelajari cara menggabungkan objek gambar dengan interaksi *drag* pada BASIK. Properti `tipeDrag = 4` memungkinkan roket diputar dari mana saja di kanvas, tanpa harus menekan langsung objeknya.
+
+Cobalah kembangkan sendiri dengan mengubah gambar, ukuran kanvas, atau titik poros rotasi, dll untuk memahami pengaruh setiap pengaturan.
