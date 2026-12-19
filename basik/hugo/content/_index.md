@@ -9,7 +9,8 @@ title = 'BASIK'
 
 ## ✨ Tentang BASIK
 
-BASIK adalah sebuah platform pembelajaran koding dengan pendekatan interaktif dan permainan. Murid bisa belajar koding sambil bermain membuat applikasi interaktif, games, simulasi, dll.
+BASIK adalah sebuah platform pembelajaran koding dengan pendekatan interaktif dan permainan. Murid bisa belajar koding sambil bermain membuat 
+applikasi interaktif, games, simulasi, dll.
 
 ---
 
@@ -28,6 +29,7 @@ BASIK adalah sebuah platform pembelajaran koding dengan pendekatan interaktif da
 
 ---
 
+{{% prod-only %}}
 ## 💾 Download
 
 Unduh BASIK dan mulai belajar secara luring:
@@ -45,6 +47,7 @@ Klik tombol berikut untuk membuka editor:
 [EDITOR](./pg/basik.html)
 
 ---
+{{% /prod-only %}}
 
 ## Tutorial
 
@@ -74,25 +77,25 @@ Dokumentasi teknis tentang basik.
 Demo ini bisa dibuka secara manual di dalam folder contoh bila memakai BASIK dalam mode luring.
 
 - Dasar memuat image dan menempelkan ke layar.  
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_muat_image.js)** - **[tutorial](/demo/muat_image)**    
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_muat_image.js)** - {{< /prod-only >}} **[tutorial](/demo/muat_image)**
 - Menggeser gambar dengan mouse  
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag.js)** - **[tutorial](/demo/drag)**    
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag.js)** - {{< /prod-only >}} **[tutorial](/demo/drag)**
 - Menggeser gambar dengan menggeser di mana saja    
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_remote.js)**  
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_remote.js)**  {{< /prod-only >}}
 - Memutar gambar  
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_rotasi.js)** - **[tutorial](/demo/drag_rotasi)**  
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_rotasi.js)** - {{< /prod-only >}} **[tutorial](/demo/drag_rotasi)**
 - Memutar image dengan menggeser di mana saja  
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_rotate_remote.js)** - **[tutorial](/demo/drag_remote)**  
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_rotate_remote.js)** - {{< /prod-only >}} **[tutorial](/demo/drag_remote)**
 - Animasi dengan menggunakan spritesheet  
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_animasi.js)** - **[tutorial](/demo/animasi)**   
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_animasi.js)** - {{< /prod-only >}} **[tutorial](/demo/animasi)**
 - Applikasi doodle sederhana  
-  **[kode](./pg/basik.html?online=true&url=./contoh/m_doodle.js)** - **[tutorial](/demo/doodle)** 
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/m_doodle.js)** - {{< /prod-only >}} **[tutorial](/demo/doodle)**
 - Animasi bola memantul  
-  **[kode](./pg/basik.html?online=true&url=./contoh/bola_01.js)** - **[tutorial](/demo/bola_memantul)**  
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/bola_01.js)** - {{< /prod-only >}} **[tutorial](/demo/bola_memantul)**
 - Animasi bola memantul dengan gravitasi  
-  **[kode](./pg/basik.html?online=true&url=./contoh/bola_02.js)** - **[tutorial](/demo/gravitasi)**
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/bola_02.js)** - {{< /prod-only >}} **[tutorial](/demo/gravitasi)**
 - Aplikasi game platformer, petualangan astronot mengumpulkan bintang  
-  **[kode](./pg/basik.html?online=true&url=./contoh/m_platformer.js)** - **[tutorial](/demo/platformer)** 
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/m_platformer.js)** - {{< /prod-only >}} **[tutorial](/demo/platformer)**
   
 ---
 
@@ -100,6 +103,3 @@ Demo ini bisa dibuka secara manual di dalam folder contoh bila memakai BASIK dal
 
 rokhman.fajar@gmail.com - 081285382224
 
----
-
-&copy; 2025 BASIK | Dibuat untuk pembelajaran JavaScript

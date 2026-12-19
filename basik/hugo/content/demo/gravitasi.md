@@ -15,6 +15,61 @@ Bayangkan Kamu melempar bola ke samping di dalam sebuah ruangan berukuran 800×6
 
 ---
 
+## 📝 Kode Lengkap Berkomentar
+
+```javascript
+// 1. Inisialisasi kanvas Basik
+mulai();
+
+// 2. Memuat dan mengatur titik pusat gambar bola
+let bola = muatGambar("bola");
+pusatGambar(bola, 32, 32);
+
+// 3. Deklarasi variabel gerak fisika
+let vx = 3;      // Kecepatan horizontal (ke kanan)
+let vy = 0;      // Kecepatan vertikal awal
+let grav = 0.1;  // Akselerasi gravitasi
+
+// 4. Perulangan utama yang berjalan di setiap frame
+function update() {
+    // Tambah kecepatan jatuh akibat gravitasi
+    vy += grav;
+    
+    // Pindahkan koordinat bola
+    geserGambar(bola, vx, vy);
+    
+    // Pantulan Dinding Kanan
+    if (bola.x > 768) {
+        bola.x = 768;
+        vx = -3;
+    }
+    
+    // Pantulan Dinding Kiri
+    if (bola.x < 32) {
+        bola.x = 32;
+        vx = 3;
+    }
+    
+    // Pantulan Atap
+    if (bola.y < 32) {
+        bola.y = 32;
+        vy = 4;
+    }
+    
+    // Pantulan Lantai (Lompatan Bola)
+    if (bola.y > 568) {
+        bola.y = 568;
+        vy = -10;
+    }
+    
+    // Bersihkan layar lama dan gambar bola di posisi baru
+    bl();
+    stempel(bola);
+}
+```
+
+---
+
 ## 🛠️ Bedah Kode Langkah demi Langkah
 
 ### Langkah 1: Inisialisasi Aplikasi dan Gambar
@@ -91,7 +146,7 @@ if (bola.y > 568) {
 
 ---
 
-### Langkah 5: Membersihkan Layar dan Merendisi Gambar
+### Langkah 5: Membersihkan Layar dan Merender Gambar
 ```javascript
     bl();
     stempel(bola);
@@ -99,61 +154,6 @@ if (bola.y > 568) {
 ```
 * **`bl();`**: Singkatan dari `bersihkanLayar()`. Menghapus jejak visual dari *frame* sebelumnya agar tampilan tidak berbayang/menumpuk.
 * **`stempel(bola);`**: Menggambar objek bola ke posisi X dan Y terbarunya di atas kanvas.
-
----
-
-## 📝 Kode Lengkap Berkomentar
-
-```javascript
-// 1. Inisialisasi kanvas Basik
-mulai();
-
-// 2. Memuat dan mengatur titik pusat gambar bola
-let bola = muatGambar("bola");
-pusatGambar(bola, 32, 32);
-
-// 3. Deklarasi variabel gerak fisika
-let vx = 3;      // Kecepatan horizontal (ke kanan)
-let vy = 0;      // Kecepatan vertikal awal
-let grav = 0.1;  // Akselerasi gravitasi
-
-// 4. Perulangan utama yang berjalan di setiap frame
-function update() {
-    // Tambah kecepatan jatuh akibat gravitasi
-    vy += grav;
-    
-    // Pindahkan koordinat bola
-    geserGambar(bola, vx, vy);
-    
-    // Pantulan Dinding Kanan
-    if (bola.x > 768) {
-        bola.x = 768;
-        vx = -3;
-    }
-    
-    // Pantulan Dinding Kiri
-    if (bola.x < 32) {
-        bola.x = 32;
-        vx = 3;
-    }
-    
-    // Pantulan Atap
-    if (bola.y < 32) {
-        bola.y = 32;
-        vy = 4;
-    }
-    
-    // Pantulan Lantai (Lompatan Bola)
-    if (bola.y > 568) {
-        bola.y = 568;
-        vy = -10;
-    }
-    
-    // Bersihkan layar lama dan gambar posisi baru
-    bl();
-    stempel(bola);
-}
-```
 
 ---
 
