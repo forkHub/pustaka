@@ -1,15 +1,15 @@
 [Beranda]({{< ref "/" >}}) 
 
-#### **Tutorial Pemrograman Basik: Membuat Efek Animasi Asap**
+# **Tutorial Pemrograman Basik: Membuat Efek Animasi Asap**
 
 ---
 
-##### **1. Gambaran Hasil Akhir (Bottom Line Up Front)**
+## **1. Gambaran Hasil Akhir (Bottom Line Up Front)**
 Tujuan utama dari potongan kode ini adalah untuk membuat **efek animasi asap** yang bergerak secara berulang (*looping*) secara terus-menerus di atas kanvas. Program ini memuat dua aset animasi spritesheet, mengatur ukuran serta posisi horizontalnya secara berdampingan, lalu memperbarui frame animasi secara otomatis pada setiap siklus pembaruan layar (*screen update*).
 
 ---
 
-##### **2. Konsep Dasar (Mental Model)**
+## **2. Konsep Dasar (Mental Model)**
 Sebelum membedah kode baris demi baris, mari pahami logika di balik animasi digital. Animasi komputer bekerja mirip dengan buku tumpuk gambar (*flipbook*). Agar gambar terlihat bergerak secara halus tanpa meninggalkan jejak noda dari gambar sebelumnya, sistem harus melakukan tiga langkah utama dalam fungsi perulangan:
 1. **Membersihkan kanvas** dari gambar frame sebelumnya.
 2. **Menaikkan angka indeks frame** animasi.
@@ -17,7 +17,7 @@ Sebelum membedah kode baris demi baris, mari pahami logika di balik animasi digi
 
 ---
 
-##### **3. Bedah Kode Baris demi Baris**
+## **3. Bedah Kode Baris demi Baris**
 
 Berikut adalah alur kode lengkap yang kamu miliki, dibagi menjadi tiga bagian utama agar mudah dipahami:
 
@@ -53,9 +53,11 @@ function update() {
 }
 ```
 
-Berikut penjelasan mendalam mengenai fungsi tiap baris perintahnya:
+---
 
-###### **Bagian 1: Inisialisasi dan Penyiapan Objek Gambar**
+## Berikut penjelasan mendalam mengenai fungsi tiap baris perintahnya:
+
+### **Bagian 1: Inisialisasi dan Penyiapan Objek Gambar**
 * **`mulai();`**  
   Perintah awal yang wajib dipanggil untuk menginisialisasi dan menjalankan aplikasi kanvas pada Basik.
 * **`let asap = muatAnimasi("asap", 100, 300);`**  
@@ -72,11 +74,11 @@ Berikut penjelasan mendalam mengenai fungsi tiap baris perintahnya:
 * **`asap2.x = 400;`**  
   Menentukan posisi horizontal objek `asap2` pada koordinat X = 400 piksel, sehingga kedua animasi asap berdiri berdampingan secara terpisah.
 
-###### **Bagian 2: Variabel Pengontrol Frame**
+### **Bagian 2: Variabel Pengontrol Frame**
 * **`let frame = 0;`**  
   Variabel penanda (*state*) untuk mencatat nomor urutan gambar animasi (*frame index*) yang sedang aktif. Nilai awalnya dimulai dari angka 0.
 
-###### **Bagian 3: Fungsi Perulangan Animasi (`update`)**
+### **Bagian 3: Fungsi Perulangan Animasi (`update`)**
 * **`function update() { ... }`**  
   Di dalam Basik, `update()` adalah fungsi *event handler* khusus yang dipanggil secara otomatis oleh sistem pada setiap pembaruan layar.
 * **`bl();`**  
@@ -92,24 +94,30 @@ Berikut penjelasan mendalam mengenai fungsi tiap baris perintahnya:
 
 ---
 
-##### **4. Ringkasan Perintah & Properti Basik**
+### **4. Ringkasan Perintah & Properti Basik**
 
 Berikut adalah ringkasan daftar fungsi dan properti yang digunakan dalam program ini:
 
-| Perintah / Properti | Jenis | Fungsi Utama dalam Kode |
-| :--- | :--- | :--- |
-| **`mulai()`** | Perintah Utama | Memulai aplikasi dan membuat kanvas Basik. |
-| **`muatAnimasi(url, pjg, lbr)`** | Perintah Gambar | Memuat aset gambar animasi/spritesheet. |
-| **`ukuranGambar(gbr, pjg, lbr)`** | Perintah Gambar | Mengatur dimensi panjang dan lebar tampilan objek gambar. |
-| **`bl()` / `bersihkanLayar()`** | Perintah Tampilan | Membersihkan area kanvas agar gambar tidak menumpuk. |
-| **`stempel(gbr)`** | Perintah Gambar | Menstempel/menggambar objek gambar ke layar. |
-| **`update()`** | Event Handler | Fungsi otomatis yang dipanggil tiap kali layar diperbarui. |
-| **`.x`** | Properti Objek | Mengatur/membaca koordinat posisi horizontal objek. |
-| **`.frame`** | Properti Objek | Mengatur/membaca nomor indeks frame animasi yang aktif. |
+- **`mulai()`**  
+  Memulai aplikasi dan membuat kanvas Basik. 
+- **`muatAnimasi(url, pjg, lbr)`**  
+  Memuat aset gambar animasi/spritesheet. 
+- **`ukuranGambar(gbr, pjg, lbr)`**  
+  Mengatur dimensi panjang dan lebar tampilan objek gambar. 
+- **`bl()` / `bersihkanLayar()`**  
+  Membersihkan area kanvas agar gambar tidak menumpuk.
+- **`stempel(gbr)`**  
+  Menstempel/menggambar objek gambar ke layar.
+- **`update()`**  
+  Fungsi otomatis yang dipanggil tiap kali layar diperbarui.
+- **`.x`**  
+  Mengatur/membaca koordinat posisi horizontal objek.
+- **`.frame`**  
+  Mengatur/membaca nomor indeks frame animasi yang aktif.
 
 ---
 
-##### **5. Tantangan Eksperimen Mandiri (Hands-On Challenge)**
+### **5. Tantangan Eksperimen Mandiri (Hands-On Challenge)**
 
 Coba lakukan beberapa variasi berikut untuk melatih pemahamanmu:
 

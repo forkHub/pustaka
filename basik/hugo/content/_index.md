@@ -74,7 +74,7 @@ Dokumentasi teknis tentang basik.
 Demo ini bisa dibuka secara manual di dalam folder contoh bila memakai BASIK dalam mode luring.
 
 - Dasar memuat image dan menempelkan ke layar.  
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_muat_image.js)**  
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_muat_image.js)** - **[tutorial](/demo/muat_image)**    
 - Menggeser gambar dengan mouse  
   **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag.js)** - **[tutorial](/demo/drag)**    
 - Menggeser gambar dengan menggeser di mana saja    
