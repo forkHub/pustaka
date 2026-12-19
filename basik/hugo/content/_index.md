@@ -76,11 +76,11 @@ Demo ini bisa dibuka secara manual di dalam folder contoh bila memakai BASIK dal
 - Dasar memuat image dan menempelkan ke layar.  
   **[kode](./pg/basik.html?online=true&url=./contoh/dasar_muat_image.js)**  
 - Menggeser gambar dengan mouse  
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag.js)**  
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag.js)** - **[tutorial](/demo/drag)**    
 - Menggeser gambar dengan menggeser di mana saja    
   **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_remote.js)**  
 - Memutar gambar  
-  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_rotasi.js)**  
+  **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_rotasi.js)** - **[tutorial](/demo/drag_rotasi)**  
 - Memutar image dengan menggeser di mana saja  
   **[kode](./pg/basik.html?online=true&url=./contoh/dasar_rotate_remote.js)** - **[tutorial](/demo/drag_remote)**  
 - Animasi dengan menggunakan spritesheet  

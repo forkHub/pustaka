@@ -32,3 +32,8 @@ pre {
 	overflow-x: auto;
 	background: #272822;
 }
+
+ul {
+	/* padding-left: 12px; */
+	/* list-style-position: inside; */
+}
