@@ -1,14 +1,17 @@
-- contoh animasi astronot
-mengenal fungsi drag
-- astronot di di drag
-collision
-- astronot di drag mengambil bintang, bintang pindah setelah collision
-
+game astronot variant:
 drag-remote => untuk user experience
 auto follow mouse => untuk user experience
 
 next:
+code ada comment
 canvas ukuran dan auto resize
 polar position
 collision
 menggambar bentuk
+drag fitur
+
+local doc:
+wget
+pg punya tombol => buka iframe di dialog
+ada tombol close
+

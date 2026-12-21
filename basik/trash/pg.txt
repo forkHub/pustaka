@@ -7,11 +7,7 @@ buka demo dengan fitur buka file
 	
 static analysis:
 	tidak panggil mulai();
-	parameter salah?
-	
-js dipanggil defer: jshint, accorn
-	- perbaiki method load js, prevent double script tag pakai id, ubah flow loading
-	
+	parameter salah?	
 	
 next:
 muat dari local storage, check apakah ada file yang masih aktif belum disimpan
@@ -25,9 +21,6 @@ trash:
 	- tombol demo
 	- load demo file defer
 	- dialog demo
-
-dokumentasi api local:
-	- dibuat double
 
 [x] demo dibuat model pData:
 	- nodejs packager

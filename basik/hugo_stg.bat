@@ -8,7 +8,7 @@ call hugo build || goto error
 xcopy public\*.* %io_folder% /s /i /y || goto error
 popd
 
-call hugo_doc || goto error
+call doc_hugo || goto error
 
 goto end
 
