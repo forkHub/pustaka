@@ -1,6 +1,6 @@
-# Panduan Lengkap Fitur Built-in Drag Gambar di BASIK
+# Built-in Drag Gambar di BASIK
 
-**Bottom Line Up Front (BLUF):** Framework **BASIK** menyediakan fasilitas penanganan *drag* bawaan (*built-in*) langsung pada objek `Gambar`, sehingga Anda tidak perlu menulis fungsi matematika penjejakan kursor yang rumit secara manual. Cukup dengan mengatur nilai properti `tipeDrag` pada objek `Gambar`, gambar dapat menggeser posisinya atau memutar sudutnya secara otomatis saat berinteraksi dengan kursor mouse atau layar sentuh.
+**BASIK** menyediakan fasilitas penanganan *drag* bawaan (*built-in*) langsung pada objek `Gambar`, sehingga Anda tidak perlu menulis fungsi matematika penjejakan kursor yang rumit secara manual. Cukup dengan mengatur nilai properti `tipeDrag` pada objek `Gambar`, gambar dapat digeser posisinya atau diputar sudutnya secara otomatis saat berinteraksi dengan kursor mouse atau layar sentuh.
 
 ---
 
@@ -31,16 +31,16 @@ Setiap objek `Gambar` di BASIK memiliki beberapa properti bawaan yang khusus men
 BASIK menyediakan **4 opsi nilai** untuk properti `tipeDrag` pada objek `Gambar`:
 
 #### 1. Mode Geser dengan Sentuhan (`tipeDrag = 1`)
-Pada mode ini, gambar akan berpindah lokasi (memperbarui koordinat `x` dan `y`) mengikuti pergerakan kursor mouse hanya ketika pengguna **mengklik dan menekan** gambar tersebut. Mode ini merupakan pilihan standar untuk membuat fitur *drag and drop* elemen antarmuka (UI), *card game*, atau potongan *puzzle*.
+Pada mode ini, gambar akan berpindah lokasi (memperbarui koordinat `x` dan `y`) mengikuti pergerakan mouse hanya ketika pengguna **mengklik dan menekan** gambar tersebut. Mode ini merupakan pilihan standar untuk membuat fitur *drag and drop* elemen antarmuka (UI), *card game*, atau potongan *puzzle*.
 
 #### 2. Mode Rotasi dengan Sentuhan (`tipeDrag = 2`)
-Ketika `tipeDrag` diisi nilai `2`, perilaku interaksi berubah dari pergeseran posisi menjadi rotasi. Saat gambar diklik dan diseret, posisi koordinat `x` dan `y` gambar tetap diam, namun nilai properti `rotasi` gambar akan berputar mengikuti arah drag kursor. Mode ini cocok untuk membuat kemudi setir, pengatur volume (*knob*), atau roda keberuntungan.
+Ketika `tipeDrag` diisi nilai `2`, perilaku interaksi berubah dari pergeseran posisi menjadi rotasi. Saat gambar di drag, posisi koordinat `x` dan `y` gambar tetap diam, namun nilai properti `rotasi` gambar akan berputar mengikuti arah drag mouse. Mode ini cocok untuk membuat kemudi setir, pengatur volume (*knob*), atau roda keberuntungan.
 
 #### 3. Mode Geser Tanpa Sentuh (`tipeDrag = 3`)
-Mode ini membuat objek gambar selalu berpindah mengikuti posisi kursor secara otomatis tanpa perlu diklik terlebih dahulu. Begitu aplikasi berjalan, gambar akan terikat dan mengekor pergerakan mouse di atas kanvas. Mode ini ideal untuk kursor kustom atau objek pengejar (*follower*).
+Mode ini membuat objek gambar selalu berpindah mengikuti perubahan posisi mouse saat mouse di drag. Begitu mouse di tekan dan di geser, gambar akan terikat dan mengekor pergerakan mouse di atas kanvas. Cocok untuk applikasi dimana kita bisa menggeser object tanpa harus memposisikan mouse di atas object.
 
 #### 4. Mode Rotasi Tanpa Sentuh (`tipeDrag = 4`)
-Nilai `tipeDrag = 4` membuat gambar selalu memutar sudut rotasinya menghadap ke kursor mouse secara *real-time* tanpa perlu mengklik gambar. Sudut gambar akan terus berputar mengikuti pergerakan kursor. Mode ini sangat cocok untuk meriam pertahanan (*turret*), karakter penembak, atau mata karakter yang mengikuti penunjuk mouse.
+Nilai `tipeDrag = 4` membuat gambar selalu berputar mengikuti pergerakan ke mouse saat mouse di drag. Sudut gambar akan terus berputar mengikuti pergerakan mouse. Mode ini sangat cocok untuk meriam pertahanan (*turret*), karakter penembak, atau mata karakter yang mengikuti penunjuk mouse.
 
 ---
 
@@ -50,7 +50,7 @@ Selain properti pada objek `Gambar`, BASIK menyediakan event handler otomatis da
 
 * **mouseMulaiDrag()**: Fungsi event otomatis yang dipanggil oleh BASIK ketika pengguna mulai menyeret mouse.
 * **mouseSelesaiDrag()**: Fungsi event otomatis yang dipanggil oleh BASIK saat pengguna melepaskan drag mouse.
-* **mouseDidrag()**: Mengembalikan nilai `true` jika kursor mouse sedang dalam kondisi diseret.
+* **mouseDidrag()**: Mengembalikan nilai `true` jika kursor mouse sedang dalam kondisi di drag.
 * **mouseDragX()**: Mengembalikan jarak pergeseran horizontal mouse dihitung dari titik awal drag.
 * **mouseDragY()**: Mengembalikan jarak pergeseran vertikal mouse dihitung dari titik awal drag.
 * **mouseDragAwalX()**: Mengembalikan koordinat X kursor mouse pada momen drag dimulai.
@@ -62,6 +62,8 @@ Selain properti pada objek `Gambar`, BASIK menyediakan event handler otomatis da
 
 Berikut contoh kode JavaScript lengkap menggunakan BASIK yang mendemonstrasikan keempat pilihan `tipeDrag` pada objek gambar:
 
+
+TODO: diganti
 ```javascript
 // Memulai aplikasi kanvas BASIK berukuran 800x600 piksel
 mulai(800, 600);
@@ -87,7 +89,7 @@ gbrTurret.tipeDrag = 4;  // Rotasi otomatis tanpa klik
 // Fungsi utama update yang dijalankan BASIK di setiap frame
 function update() {
     // Membersihkan kanvas setiap frame
-    bersihkanLayar();
+    bl();
     
     // Menstempel/menggambar ulang objek ke kanvas
     stempel(gbrGeser);

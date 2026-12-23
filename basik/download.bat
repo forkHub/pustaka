@@ -1,6 +1,10 @@
 @echo off
 echo off
 
+echo publish doc
+echo ===========
+xcopy doc_package\*.* pg2\doc /s /i /y || goto error
+
 echo publish basic ke google drive
 echo =============================
 echo.

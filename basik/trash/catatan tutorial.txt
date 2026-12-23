@@ -2,16 +2,21 @@ game astronot variant:
 drag-remote => untuk user experience
 auto follow mouse => untuk user experience
 
+penanganan event
+
+
 next:
 code ada comment
 canvas ukuran dan auto resize
+
 polar position
 collision
 menggambar bentuk
 drag fitur
 
+
+
 local doc:
-wget
-pg punya tombol => buka iframe di dialog
-ada tombol close
+[x] wget
+[x] pg punya tombol => buka iframe di dialog/buka web baru
 

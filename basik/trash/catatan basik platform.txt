@@ -1,5 +1,13 @@
 handle event mouse klik/mouse up
 Sound belum bisa load dari nama file seperti image
+handle image tidak bisa di load => bisa di override di konfigurasi
+
+handle untuk image event:
+	ditekan
+	dilepas
+	digeser
+	out
+	in	
 
 next2:
 partikel => kecepatan, percepatan, dll
@@ -10,3 +18,4 @@ Camera dipakai lagi
 	ada konsep layarX dan layarY
 	layarX dan layarY hanya berlaku bila camera tidak di posisi 0
 	perlu perubahan logic dalam gambar dan collision
+	
