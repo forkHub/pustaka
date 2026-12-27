@@ -68,6 +68,7 @@ Dokumentasi teknis tentang basik.
 - [API](/teknikal/api-doc-perintah/)
 - [Penanganan Event](/teknikal/api-doc-event/)
 - [Gambar sebagai object](/teknikal/objek-gambar/)
+- [Fitur drag bawaan](/teknikal/drag)
 - [Warna](/teknikal/warna/)
 
 ---
@@ -81,7 +82,7 @@ Demo ini bisa dibuka secara manual di dalam folder contoh bila memakai BASIK dal
 - Menggeser gambar dengan mouse  
   {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag.js)** - {{< /prod-only >}} **[tutorial](/demo/drag)**
 - Menggeser gambar dengan menggeser di mana saja    
-  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_remote.js)**  {{< /prod-only >}}
+  {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_remote.js)**  {{< /prod-only >}}  **[tutorial](/demo/geser_remote)**
 - Memutar gambar  
   {{< prod-only >}} **[kode](./pg/basik.html?online=true&url=./contoh/dasar_drag_rotasi.js)** - {{< /prod-only >}} **[tutorial](/demo/drag_rotasi)**
 - Memutar image dengan menggeser di mana saja  

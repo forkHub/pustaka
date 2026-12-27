@@ -1,4 +1,4 @@
-Berikut adalah tutorial lengkap untuk memahami dan menjelaskan kode pemrograman berbasis kerangka kerja (framework) **BASIK**.
+Berikut adalah tutorial lengkap untuk memahami dan menjelaskan bagaimana menggeser sebuah gambar tanpa menekan gambar secara langsung dengan menggunakan **BASIK**. User bisa men-drag mouse di mana saja dan gambar akan mengikuti pergerakan mouse 
 
 ---
 
@@ -13,7 +13,7 @@ roket.tipeDrag = 3;
 function update() {
 	bl();
 	stempel(roket);
-	tulis("Gerakkan roket dengan cara menggeser mouse di mana saja", 10, 20);
+	tulis("Gerakkan roket dengan cara men-drag mouse di mana saja", 10, 20);
 }
 ```
 
@@ -21,7 +21,7 @@ function update() {
 
 ### 2. Gambaran Umum
 
-Kode di atas digunakan untuk menciptakan aplikasi interaktif sederhana di mana objek **roket** bergerak secara otomatis mengikuti pergerakan kursor *mouse* di layar canvas tanpa perlu mengkliknya terlebih dahulu.
+Kode di atas digunakan untuk menciptakan aplikasi interaktif sederhana di mana objek **roket** bergerak secara otomatis mengikuti pergerakan kursor *mouse* di layar canvas tanpa perlu menekan gambar secara langsung. 
 
 ---
 
@@ -39,7 +39,7 @@ Kode di atas digunakan untuk menciptakan aplikasi interaktif sederhana di mana o
    Fungsi ini menetapkan koordinat awal objek `roket` pada layar. Angka `400` menentukan posisi horizontal (X) dan angka `300` menentukan posisi vertikal (Y) di mana roket pertama kali ditempatkan.
 
 4. **`roket.tipeDrag = 3;`**
-   Setiap objek `Gambar` memiliki properti `tipeDrag` untuk menentukan cara interaksi dengan kursor. Mengatur nilai `tipeDrag` menjadi `3` mengaktifkan mode **"geser tanpa sentuh"**, sehingga posisi roket otomatis mengikuti pergerakan *mouse* di mana saja pada layar tanpa pengguna perlu menekan tombol *mouse*.
+   Setiap objek `Gambar` memiliki properti `tipeDrag` untuk menentukan cara interaksi dengan mouse. Mengatur nilai `tipeDrag` menjadi `3` mengaktifkan mode **"geser tanpa tekan gambar secara langsung"**, sehingga posisi roket otomatis mengikuti pergerakan *mouse* di mana saja pada layar tanpa pengguna perlu menekan gambar terlebih dahulu.
 
 #### Bagian B: Animasi dan Pembaruan Layar (Game Loop)
 
@@ -62,7 +62,7 @@ Kode di atas digunakan untuk menciptakan aplikasi interaktif sederhana di mana o
 Dari potongan kode ini, konsep dasar yang berhasil dipelajari meliputi:
 
 1. **Inisialisasi Aplikasi & Aset:** Menggunakan `mulai()` untuk menyiapkan kanvas dan `muatGambar()` untuk mengimpor gambar ke dalam variabel.
-2. **Manajemen Objek & Interaksi:** Mengatur koordinat dengan `posisiGambar()` serta mengubah perilaku kontrol input kursor melalui properti `tipeDrag = 3`.
+2. **Manajemen Objek & Interaksi:** Mengatur koordinat dengan `posisiGambar()` serta mengubah perilaku kontrol input mouse melalui properti `tipeDrag = 3`.
 3. **Siklus Pembaruan Grafik (*Game Loop*):** Memanfaatkan kombinasi `update()`, `bl()`, dan `stempel()` untuk menciptakan grafik animasi yang halus dan responsif.
 
 ---
@@ -74,5 +74,3 @@ Untuk memperdalam pemahaman, cobalah modifikasi kode tersebut dengan tantangan b
 1. **Ubah Pesan Teks:** Ganti teks instruksi dalam fungsi `tulis()` dengan kalimat baru dan ubah posisinya ke bagian bawah layar (misalnya pada koordinat X = 10, Y = 550).
 2. **Eksperimen Tipe Drag:** Ubah nilai `roket.tipeDrag = 3` menjadi `roket.tipeDrag = 1` (mode geser dengan klik), lalu amati perbedaan cara mengendalikan roket saat program dijalankan.
 3. **Tambah Objek Kedua:** Tambahkan variabel gambar baru (misalnya `bintang`) menggunakan `muatGambar()`, atur posisinya, lalu tampilkan di dalam fungsi `update()` menggunakan `stempel()`.
-
-🚀 Kita bisa mencoba menambahkan logika deteksi tabrakan saat roket menyentuh objek lain di layar jika kamu ingin mengembangkannya menjadi gim sederhana.

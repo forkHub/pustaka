@@ -30,16 +30,16 @@ Setiap objek `Gambar` di BASIK memiliki beberapa properti bawaan yang khusus men
 
 BASIK menyediakan **4 opsi nilai** untuk properti `tipeDrag` pada objek `Gambar`:
 
-#### 1. Mode Geser dengan Sentuhan (`tipeDrag = 1`)
+#### 1. Mode Geser (`tipeDrag = 1`)
 Pada mode ini, gambar akan berpindah lokasi (memperbarui koordinat `x` dan `y`) mengikuti pergerakan mouse hanya ketika pengguna **mengklik dan menekan** gambar tersebut. Mode ini merupakan pilihan standar untuk membuat fitur *drag and drop* elemen antarmuka (UI), *card game*, atau potongan *puzzle*.
 
-#### 2. Mode Rotasi dengan Sentuhan (`tipeDrag = 2`)
+#### 2. Mode Rotasi  (`tipeDrag = 2`)
 Ketika `tipeDrag` diisi nilai `2`, perilaku interaksi berubah dari pergeseran posisi menjadi rotasi. Saat gambar di drag, posisi koordinat `x` dan `y` gambar tetap diam, namun nilai properti `rotasi` gambar akan berputar mengikuti arah drag mouse. Mode ini cocok untuk membuat kemudi setir, pengatur volume (*knob*), atau roda keberuntungan.
 
-#### 3. Mode Geser Tanpa Sentuh (`tipeDrag = 3`)
+#### 3. Mode Geser Tanpa tanpa menekan gambar (`tipeDrag = 3`)
 Mode ini membuat objek gambar selalu berpindah mengikuti perubahan posisi mouse saat mouse di drag. Begitu mouse di tekan dan di geser, gambar akan terikat dan mengekor pergerakan mouse di atas kanvas. Cocok untuk applikasi dimana kita bisa menggeser object tanpa harus memposisikan mouse di atas object.
 
-#### 4. Mode Rotasi Tanpa Sentuh (`tipeDrag = 4`)
+#### 4. Mode Rotasi tanpa menekan gambar (`tipeDrag = 4`)
 Nilai `tipeDrag = 4` membuat gambar selalu berputar mengikuti pergerakan ke mouse saat mouse di drag. Sudut gambar akan terus berputar mengikuti pergerakan mouse. Mode ini sangat cocok untuk meriam pertahanan (*turret*), karakter penembak, atau mata karakter yang mengikuti penunjuk mouse.
 
 ---
@@ -62,68 +62,10 @@ Selain properti pada objek `Gambar`, BASIK menyediakan event handler otomatis da
 
 Berikut contoh kode JavaScript lengkap menggunakan BASIK yang mendemonstrasikan keempat pilihan `tipeDrag` pada objek gambar:
 
-
-TODO: diganti
-```javascript
-// Memulai aplikasi kanvas BASIK berukuran 800x600 piksel
-mulai(800, 600);
-
-// Memuat objek Gambar dari folder aset
-let gbrGeser = muatGambar("roket");
-let gbrRotasi = muatGambar("koin");
-let gbrFollow = muatGambar("bintang");
-let gbrTurret = muatGambar("panah");
-
-// Menentukan posisi awal masing-masing gambar di kanvas
-posisiGambar(gbrGeser, 150, 200);
-posisiGambar(gbrRotasi, 350, 200);
-posisiGambar(gbrFollow, 550, 200);
-posisiGambar(gbrTurret, 400, 450);
-
-// Mengatur pilihan tipeDrag pada masing-masing objek Gambar
-gbrGeser.tipeDrag = 1;   // Geser saat diklik
-gbrRotasi.tipeDrag = 2;  // Rotasi saat diklik
-gbrFollow.tipeDrag = 3;  // Geser otomatis tanpa klik
-gbrTurret.tipeDrag = 4;  // Rotasi otomatis tanpa klik
-
-// Fungsi utama update yang dijalankan BASIK di setiap frame
-function update() {
-    // Membersihkan kanvas setiap frame
-    bl();
-    
-    // Menstempel/menggambar ulang objek ke kanvas
-    stempel(gbrGeser);
-    stempel(gbrRotasi);
-    stempel(gbrFollow);
-    stempel(gbrTurret);
-}
-
-// Event otomatis saat aksi drag dilepaskan
-function mouseSelesaiDrag() {
-    if (gbrGeser.diDrag) {
-        // Logika ketika gbrGeser selesai diseret
-    }
-}
-```
-
----
-
-### Breakdown Penjelasan Kode
-
-Berikut adalah penjelasan detail fungsi setiap baris perintah pada kode di atas:
-
-* **mulai(800, 600);**: Menginisialisasi kanvas BASIK dengan panjang 800 piksel dan lebar 600 piksel.
-* **let gbrGeser = muatGambar("roket");**: Memuat gambar `"roket"` dan menyimpannya ke dalam variabel sebagai objek `Gambar` interaktif.
-* **posisiGambar(gbrGeser, 150, 200);**: Menentukan titik koordinat awal X (150) dan Y (200) untuk gambar tersebut di kanvas.
-* **gbrGeser.tipeDrag = 1;**: Mengaktifkan mode drag geser berbasis klik. Gambar hanya akan berpindah posisi koordinatnya saat ditekan dan diseret oleh mouse.
-* **gbrRotasi.tipeDrag = 2;**: Mengaktifkan mode rotasi berbasis klik. Menyeret gambar ini akan mengubah sudut properti `rotasi` tanpa menggeser koordinat posisi.
-* **gbrFollow.tipeDrag = 3;**: Mengaktifkan mode geser tanpa klik. Gambar akan bergerak otomatis mengikuti posisi koordinat kursor mouse.
-* **gbrTurret.tipeDrag = 4;**: Mengaktifkan mode rotasi tanpa klik. Gambar akan otomatis berputar mengarahkan bagian depannya ke kursor mouse.
-* **bersihkanLayar();**: Membersihkan sisa jejak visual dari frame sebelumnya agar tampilan animasi tetap bersih.
-* **stempel(gbrGeser);**: Menggambar objek `Gambar` ke layar sesuai dengan koordinat `x`, `y`, dan `rotasi` terbarunya.
-* **function update()**: Fungsi siklus utama di BASIK yang terus dipanggil berulang kali untuk memperbarui logika dan visual layar.
-
----
+- [geser] (/demo/drag)
+- [geser tanpa menekan gambar] (/demo/geser_remote)
+- [rotasi] (/demo/drag_rotasi)
+- [rotasi tanpa menekan gambar] (/demo/drag_remote)
 
 ### Kesimpulan
 
