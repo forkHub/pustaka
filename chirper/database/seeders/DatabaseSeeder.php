@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'admin',
                 'password' => 'admin',
+                'role' => 'admin',
             ],
         );
     }
